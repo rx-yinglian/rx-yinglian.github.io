@@ -1,249 +1,285 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>rx-yinglian — Creative Developer · 几何实验室</title>
-<meta name="description" content="rx-yinglian 的交互式几何实验。拖动三叶结、莫比乌斯带和谐波球，探索代码生成的三维形态。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%232545ff' d='M0 32 14 8h8L8 32zm12 0L26 8h8L20 32zm13 0 6-10 6 10z'/%3E%3C/svg%3E">
+<meta name="description" content="rx-yinglian 的产品案例。用模拟数据体验采购公告变更监测、OCR 持仓核对和知识图谱错题诊断。">
+<title>rx-yinglian · 产品案例</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23036050'/%3E%3Cpath d='M6 21L13 9h5l-7 12zm8 0 7-12h5l-7 12z' fill='white'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
-:root{--blue:#2544f6;--ink:#111520;--line:#d9dde7;--sub:#535e74;--paper:#f8f9fc;--card:#fff;--grid:#c4ccdd;--tone:#edf1ff;--mono:'Cascadia Mono',Consolas,monospace}
-:root.night{color-scheme:dark;--ink:#f3f5ff;--line:#303644;--sub:#b3bfd4;--paper:#0c1019;--card:#141a26;--blue:#91a8ff;--grid:#3a435b;--tone:#1a264a}
-body{margin:auto;width:min(88%,1360px);background:var(--paper);color:var(--ink);font:16px Arial,"Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-header,footer,nav,.row,.actions,.legend,button,a,label,.tools,.title{display:flex;align-items:center;gap:14px}
-header,footer,.row,.legend{justify-content:space-between}
-header{height:82px;border-bottom:1px solid var(--line)}
-a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;transition:color .18s,background .18s,transform .18s}
-:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
-a:hover,button:hover{color:var(--blue)}
-.logo{font-size:21px;letter-spacing:-1px;font-weight:750;gap:9px}
-nav{gap:32px;font-size:14px}
-nav a{gap:6px}
-svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.logo svg{width:38px;height:38px;fill:var(--blue);stroke:none}
-nav svg{width:16px}
-.round{border:1px solid var(--line);background:var(--card);border-radius:50%;width:37px;height:37px;justify-content:center}
-.round:hover{border-color:var(--blue)}
-#theme svg{width:18px}
-.hero{display:grid;grid-template-columns:47% 53%;align-items:center;padding:30px 0 26px}
-small,footer,.mono{font:12px var(--mono);letter-spacing:.6px}
-small{display:flex;align-items:center;gap:12px;color:var(--blue);font-weight:bold;letter-spacing:1.8px}
-small:before{content:"";background:currentColor;width:30px;height:2px}
-h1{font-size:min(8.1vw,124px);letter-spacing:-.063em;line-height:1.05;margin:22px 0 25px -.045em}
-em{color:var(--blue);font-style:normal}
-p{font-size:clamp(16px,1.38vw,21px);line-height:1.85;margin:0;color:var(--sub)}
-.actions{margin-top:34px;font-size:14px;font-weight:600}
-.actions a{border:1px solid var(--line);padding:0 21px;height:48px;border-radius:10px;gap:11px}
-.actions a:first-child{background:var(--ink);color:var(--paper);border:0}
-.actions a:hover{background:var(--blue);color:var(--paper);transform:translateY(-2px)}
-figure{margin:0;min-width:0;scroll-margin:16px}
-.stage{position:relative;background:radial-gradient(var(--grid) .85px,transparent 1px) center/19px 19px}
-.stage:before,.stage:after{position:absolute;content:'+';color:var(--sub);font:17px var(--mono);top:0;pointer-events:none}
-.stage:after{right:0}
-#art{display:block;width:100%;height:clamp(384px,33vw,510px);touch-action:none;cursor:grab}
-#art:active{cursor:grabbing}
-#name{position:absolute;bottom:5px;left:0;font:12px var(--mono);background:var(--paper);padding:4px 8px 4px 0;color:var(--sub);pointer-events:none}
-#name b{color:var(--blue)}
-.hint{position:absolute;bottom:5px;right:0;font-size:12px;display:flex;align-items:center;gap:6px;color:var(--sub);background:var(--paper);padding:3px 0 3px 8px;pointer-events:none}
-.legend{font-size:13px;padding:14px 0 0;gap:20px}
-.tools{gap:9px}
-.tools svg{width:16px}
-label{flex:1;white-space:nowrap;gap:16px}
-input{min-width:40px;width:100%;accent-color:var(--blue);cursor:ew-resize;height:24px}
-output{min-width:38px;font:bold 14px var(--mono);color:var(--blue)}
-h2{font-size:23px;letter-spacing:-.5px;display:flex;align-items:center;gap:16px;margin:22px 0}
-.row .mono,footer,h2 span{color:var(--sub)}
-#lab{border-top:1px solid var(--line);padding:4px 0 32px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid button{position:relative;padding:20px 6%;background:var(--card);border:1px solid var(--line);border-radius:15px;text-align:left;gap:6%}
-.grid button:hover{border-color:var(--blue);transform:translateY(-3px)}
-.grid [aria-pressed=true]{background:var(--tone);border-color:var(--blue);color:var(--blue)}
-.grid canvas{width:30%;aspect-ratio:1}
-strong{font-size:19px;line-height:1.7}
-strong span{display:block;color:var(--sub);font:13px var(--mono)}
-.grid svg{position:absolute;right:16px;top:15px;width:16px;color:var(--sub)}
-.grid [aria-pressed=true] svg{color:var(--blue)}
-.note{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:32px 0 6px}
-.note p,dialog p{font-size:16px}
-h3{font-size:18px;margin:0 0 10px}
-pre{padding:23px 26px;margin:0;color:#e5edff;font:14px/1.8 var(--mono);background:#12192b;border-radius:13px;overflow:auto}
-pre span{color:#96afff}
-footer{border-top:1px solid var(--line);padding:25px 0;letter-spacing:0}
-footer a{gap:6px}
-dialog{background:var(--card);color:var(--ink);width:min(90%,490px);border:none;border-radius:20px;padding:36px}
-dialog::backdrop{background:#10172966;backdrop-filter:blur(5px)}
-dialog a{margin-top:24px;color:var(--blue)}
-@media(max-width:1050px){.grid{gap:10px}.grid button{padding:18px 4%}.grid svg{right:10px;top:8px}strong{font-size:17px}strong span{font-size:12px}.note{gap:4%}pre{font-size:12px}}
-@media(max-width:850px){
-body{width:90%}header{height:68px}nav{gap:16px}.logo{font-size:18px}.logo svg{width:30px}
-.hero{display:block;padding-top:42px}h1{font-size:min(16.6vw,100px);margin:16px 0 20px}.actions{margin-top:22px}.actions a{padding:0 16px;height:44px}
-figure{margin-top:32px}#art{height:min(91vw,460px)}.grid{grid-template-columns:1fr}.grid button{padding:8px 5%}.grid canvas{width:76px}.grid svg{right:20px;top:calc(50% - 10px);width:20px}
-.note{display:block;padding-top:25px}.note p{font-size:15px}pre{margin-top:16px;padding:18px}
-h2{font-size:20px}h2 span{display:none}footer{font-size:11px}.legend{gap:12px}label{gap:10px}
+:root{--bg:#f5f7f6;--white:#fff;--ink:#132d2a;--dim:#526964;--line:#dbe3df;--accent:#006951;--mint:#e1f5ea;--navy:#0d3833;--mono:Consolas,monospace}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft Yahei",sans-serif;margin:0}
+a{color:var(--accent);text-decoration:none}button,input,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}button{background:none;border:0;padding:0}button:disabled{opacity:.42;cursor:default}
+a:hover{text-decoration:underline}button:not(:disabled):hover,.entry:hover{filter:brightness(.95)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da9435;outline-offset:3px}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.row,.brand,.actions,nav,.tab,.tag,.btn,footer,.flag,.metric,.steps,.label,.section-title{display:flex;align-items:center}
+.row,footer,.section-title{justify-content:space-between;gap:12px}.row{min-height:72px}
+.brand{font:bold 21px Arial;letter-spacing:-.7px;color:var(--ink);gap:10px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+.brand svg{width:30px;height:30px;background:var(--accent);padding:4px;color:white;border-radius:8px;fill:currentColor;stroke:none}
+.actions{gap:22px;font-size:14px}.actions a{color:var(--ink)}
+nav{gap:36px;padding-top:12px;border-bottom:1px solid var(--line)}
+.tab{color:var(--dim);font-weight:600;gap:10px;padding:15px 3px;border-bottom:3px solid transparent}
+.tab:hover{text-decoration:none;color:var(--accent)}
+.tab[aria-current]{border-color:var(--accent);color:var(--accent)}
+.num{font:14px var(--mono);opacity:.8}
+.lead{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:29px 0 24px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.1vw,39px);letter-spacing:-1.3px;line-height:1.35}
+p{color:var(--dim)}.lead p{margin-top:7px;font-size:16px}
+.flag{gap:7px;white-space:nowrap;color:var(--dim);font-size:13px}
+.flag:before{content:"";width:7px;height:7px;border-radius:50%;background:#c4871b}
+.console{background:white;border:1px solid #d3ded9;border-radius:17px;overflow:hidden;box-shadow:0 10px 35px -20px #12483733}
+.bar{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:white;padding:17px 24px;gap:15px}
+.bar .label{font-size:16px;font-weight:600}
+.label{gap:10px}.bar svg{color:#9feaca}
+.steps{gap:8px}.steps>span{color:#ceede4;font:14px var(--mono);margin-right:6px}
+.btn{justify-content:center;gap:7px;min-height:38px;padding:6px 15px;font-weight:600;border-radius:8px;font-size:14px;background:var(--accent);color:white;white-space:nowrap}
+.light{background:#daf5cd;color:#103b2e}.light svg{color:inherit}
+.ghost{border:1px solid #68918a;background:transparent;color:white}
+.white{background:white;border:1px solid #c4d4cf;color:var(--accent)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#f9fcfb;border-bottom:1px solid var(--line);padding:20px 0}
+.metric{padding:0 24px;gap:16px;border-left:1px solid var(--line)}
+.metric:first-child{border:0}
+.metric strong{font:600 31px/1.2 var(--mono);letter-spacing:-1.4px}
+.metric span{font-size:14px;color:var(--dim)}
+.split{display:grid;grid-template-columns:1.6fr 1fr}
+.panel{padding:24px;min-width:0}
+.side{background:#fbfcfc;border-left:1px solid var(--line)}
+.section-title{margin-bottom:17px;min-height:32px}h2{font-size:18px;line-height:1.45}h3{font-size:16px}
+small,.muted{color:var(--dim);font-size:13px}
+.entry{width:100%;display:grid;grid-template-columns:1fr auto 22px;gap:12px;align-items:center;text-align:left;background:white;padding:15px 14px;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.entry.selected{background:#edf9f2;border-color:#379977;box-shadow:inset 3px 0 #158262}
+.entry small{display:block;margin-top:4px;font-variant-numeric:tabular-nums}
+.entry svg{color:var(--dim)}
+.tag{display:inline-flex;font-size:12px;font-weight:600;color:var(--accent);background:var(--mint);border-radius:6px;padding:3px 9px;white-space:nowrap}
+.warn{color:#905405;background:#fff1d6}.bad{color:#a33731;background:#ffede9}
+.meta{font:13px var(--mono);letter-spacing:.4px;color:var(--dim)}
+.log{padding:0 0 0 16px;margin:18px 0 0 5px;list-style:none;border-left:1px solid #bacfc8}
+.log li{position:relative;margin-bottom:16px;padding-left:4px;font-size:14px}
+.log li:before{content:"";position:absolute;left:-21px;top:7px;background:#468775;border-radius:50%;width:8px;height:8px;box-shadow:0 0 0 4px #fbfcfc}
+.log li:last-child:before{background:#007357;box-shadow:0 0 0 4px #daf4e9}
+.log p,.panel p,.notice{font-size:14px;line-height:1.7}
+.notice{border-radius:9px;padding:12px 15px;background:#e5f4ec;color:#165f4c;margin-top:16px}
+.notice.warn{background:#fff3dc;color:#834a00}
+.base{border-top:1px solid var(--line);padding:15px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.base p{font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:42px;margin:32px 0}
+.case p{margin:9px 0;font-size:15px}.case b{color:var(--ink)}
+.case a{font-size:14px;font-weight:600}
+code{border-radius:5px;padding:3px 6px;background:#e5ece9;color:#31554b;font-size:13px}
+footer{border-top:1px solid var(--line);padding:23px 0 38px;font-size:14px;flex-wrap:wrap}
+.line{display:grid;align-items:center;grid-template-columns:1fr 1fr 1fr;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.line>*:not(:first-child){text-align:right}
+.line input{width:100%;max-width:148px;justify-self:end;border:1px solid #a8bdb6;border-radius:7px;padding:6px 9px;text-align:right;font:16px var(--mono)}
+.line .mismatch{background:#fff5e4;border-color:#c78021}
+.money{font:16px var(--mono)}.big{font:600 32px/1.4 var(--mono);margin-top:2px}
+.sum{margin-bottom:20px}.sum span{color:var(--dim);font-size:13px}.option{width:100%;text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:8px;margin-top:10px;background:white}
+.option[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--mint)}
+blockquote{margin:12px 0 25px;background:#f3f6f5;padding:18px;border-radius:9px;font-size:15px}
+mark{background:#ffebb3;color:#653a00;padding:1px 2px}
+ol.jobs{padding-left:22px}ol.jobs li{padding:9px 0;border-bottom:1px solid var(--line)}ol.jobs small{float:right}
+select{border:1px solid #bfcec9;border-radius:6px;background:white;padding:6px;font-size:14px}
+@media(max-width:920px){.metric{padding:0 16px;gap:9px}.metric span{font-size:13px}.split{grid-template-columns:1.4fr 1fr}.panel{padding:18px}.entry{padding:12px 10px;gap:6px}.lead{align-items:flex-start;flex-direction:column;gap:6px}.case{gap:24px}.entry b{font-size:14px}}
+@media(max-width:750px){
+.row{min-height:60px}.actions{gap:15px}.brand{font-size:18px}.brand svg{width:26px;height:26px}
+nav{gap:0;justify-content:space-between;padding-top:4px}.tab{font-size:14px;padding:14px 0;gap:5px}.num{display:none}
+.lead{margin:22px 0 16px}.lead p{font-size:15px}.flag{font-size:12px}
+.bar,.base{align-items:flex-start;flex-direction:column;padding:15px;gap:12px}.steps{width:100%}.steps>span{margin-right:auto}
+.metrics{padding:14px 0}.metric{flex-direction:column-reverse;gap:4px;padding:0 3px;text-align:center}.metric strong{font-size:23px}.metric span{font-size:12px}
+.split,.case{display:block}.panel{padding:15px}.side{border-top:1px solid var(--line);border-left:none}
+.case{margin-top:22px}.case>div{margin-bottom:24px}.entry{grid-template-columns:1fr auto}.entry svg{display:none}.entry small{font-size:12px}
+.line{gap:5px;font-size:13px}.line input,.money{font-size:14px}.btn{padding:6px 11px}.tools{gap:7px}.actions{font-size:13px}
+footer{font-size:13px}.section-title{margin-bottom:10px}.line input{padding:8px 5px}.big{font-size:26px}
 }
-@media(max-width:540px){nav{gap:14px;font-size:13px}nav a:first-child{display:none}.logo{gap:5px}#name,.hint{font-size:11px}.hint svg{width:14px}.round{width:34px;height:34px}.logo{font-size:17px}.actions{gap:10px}.actions a{padding:0 13px}.note pre{font-size:min(3.05vw,14px)}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:370px){.actions a:first-child{display:none}.tab{font-size:13px}.steps>span{font-size:12px}.steps{gap:4px}.btn{font-size:13px}.entry .tag{padding:3px 5px}}
 </style>
-<body id="top">
-<header><a class="logo" href="./"><svg viewBox="0 0 40 40"><path d="M0 32 14 8h8L8 32zm12 0L26 8h8L20 32zm13 0 6-10 6 10z"/></svg>rx-yinglian</a>
-
-<nav><a href="#lab">实验室</a><button id="about">关于</button><a href="https://github.com/rx-yinglian">GitHub <svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button id="theme" class="round" aria-label="切换深浅色"></button></nav></header>
-<main>
-<section class="hero" aria-label="个人介绍">
-<div><small>CREATIVE DEVELOPER</small>
-<h1>rx-yinglian<em>.</em></h1>
-<p>我用代码画出数学里的形状。<br>拖动、旋转、调整参数，看看它们如何变化。</p>
-<div class="actions"><a href="#lab">探索实验室 <svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/rx-yinglian/rx-yinglian.github.io/blob/main/index.html"><svg viewBox="0 0 24 24"><path d="M6 7 1 12l5 5M18 7l5 5-5 5M14 4l-4 16"/></svg>查看源码</a></div></div>
-<figure id="viewer"><div class="stage">
-<canvas id="art" tabindex="0" aria-label="三维模型，可拖动或用方向键旋转">请启用 JavaScript 体验交互模型。</canvas>
-<span id="name" aria-live="polite"></span>
-<span class="hint"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M6 8l-4 4 4 4m12-8 4 4-4 4M8 6l4-4 4 4M8 18l4 4 4-4"/></svg>拖动旋转</span>
+</head>
+<body>
+<header><div class="wrap row">
+<a class="brand" href="https://github.com/rx-yinglian"><svg viewBox="0 0 30 30"><path d="M1 24 11 6h6L7 24zm9 0L20 6h6L16 24zm10 0 5-9 5 9z"/></svg>rx-yinglian</a>
+<div class="actions"><a href="https://github.com/rx-yinglian/rx-yinglian.github.io">演示源码 ↗</a><a href="https://github.com/rx-yinglian">GitHub ↗</a></div></div></header>
+<div class="wrap"><nav aria-label="产品案例">
+<a class="tab" href="#watch"><span class="num">01</span>采购监测</a>
+<a class="tab" href="#check"><span class="num">02</span>晴屿 · 对账</a>
+<a class="tab" href="#trace"><span class="num">03</span>知溯 408</a>
+</nav>
+<main><div class="lead"><div><h1></h1><p></p></div><div class="flag">模拟数据 · 仅在浏览器内运行</div></div>
+<div class="console"><noscript>请启用 JavaScript 体验产品案例。</noscript></div>
+<div class="case"></div>
+</main>
+<footer><span>有相似的业务流程？</span><a href="https://github.com/rx-yinglian/rx-yinglian/issues/new?title=项目交流">在 GitHub 公开讨论需求 ↗</a></footer>
 </div>
-<figcaption class="legend"><label><span id="param"></span><input type="range" id="value"><output for="value"></output></label>
-<div class="tools"><button class="round" id="reset" aria-label="重置视角与参数" title="重置视角与参数"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button><button class="round" id="toggle"></button></div>
-</figcaption></figure>
-</section>
-<section id="lab"><div class="row"><h2>几何实验室 <span class="mono">GEOMETRY LAB</span></h2><span class="mono">01 — 03</span></div>
-<div class="grid"></div>
-<div class="note"><div><h3></h3><p></p></div><pre></pre></div>
-</section></main>
-<footer><span>© rx-yinglian</span><a href="https://github.com/rx-yinglian/rx-yinglian.github.io">GitHub Repo ↗</a><a href="#top">回到顶部 ↑</a></footer>
-<dialog aria-labelledby="bio"><div class="row"><small>ABOUT ME</small><button class="round" id="close" aria-label="关闭">✕</button></div>
-<h2 id="bio">你好，我是 rx-yinglian。</h2><p>我喜欢把抽象的公式做成可以上手玩的网页。这里的三个实验都从一组坐标开始。用 JavaScript 把点连成网格，再用 Canvas 逐面绘制，曲线就有了体积和光影。</p><a href="https://github.com/rx-yinglian">在 GitHub 上找到我 ↗</a></dialog>
 <script>
-const art=document.querySelector('#art'),toggle=document.querySelector('#toggle');
-const {sin,cos,PI}=Math,T=2*PI;
-const items=[['三叶结','Trefoil Knot'],['莫比乌斯带','Möbius Strip'],['谐波球','Harmonic Sphere']];
-function surface(k,u,v,param){
- if(k===0){
-  const x=sin(u)+2*sin(2*u),y=cos(u)-2*cos(2*u),z=-sin(3*u);
-  const a=cos(u)+4*cos(2*u),b=-sin(u)+4*sin(2*u),c=-3*cos(3*u);
-  const h=Math.hypot(a,b),d=Math.hypot(h,c),r=param*.5*cos(v)/h,s=param*.5*sin(v)/d;
-  return [(x-b*r-a*c*s/h)/3.74,(y+a*r-b*c*s/h)/3.74,(z+h*s)/3.74]
- }
- if(k===1){
-  const w=(v/PI-1)*param,r=.63+w*cos(u/2);
-  return [r*cos(u),r*sin(u),w*sin(u/2)]
- }
- v/=2;
- const r=.745+.235*cos(param*u+3*v)*sin(v)**3+.06*cos(8*v);
- return [r*cos(u)*sin(v),r*sin(u)*sin(v),r*cos(v)]
-}
-function mesh(k,n,m,param){
- const points=[],faces=[];
- for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
-  let a=points.length;
-  points.push(surface(k,T*i/n,T*j/m,param));
-  if(i<n&&j<m)faces.push([a,a+1,a+m+2,a+m+1])
- }
- // Cache each face normal and precompute a palette for the animation loop.
- for(const f of faces){
-  const a=points[f[0]],b=points[f[1]],d=points[f[3]];
-  const u=b[0]-a[0],v=b[1]-a[1],j=b[2]-a[2],l=d[0]-a[0],m=d[1]-a[1],p=d[2]-a[2];
-  const A=v*p-j*m,B=j*l-u*p,C=u*m-v*l,len=Math.hypot(A,B,C)||1;
-  f.normal=[A/len,B/len,C/len]
- }
- const h=[229,174,267][k];
- const palette=Array.from({length:256},(_,i)=>'hsl('+(h+(i/255-.5)*(k===1?-20:-12))+' 96% '+(13+i*.325)+'%)');
- return {points,faces,palette,h,projected:points.map(()=>[0,0,0])}
-}
-function draw(canvas,model,x,y,mini=false){
- const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,S=Math.min(W,H)*(mini?.49:.47);
- const {points,faces,palette,projected:p,h}=model;
- const sx=sin(x),cx=cos(x),sy=sin(y),cy=cos(y);
- ctx.clearRect(0,0,W,H);
- for(let i=0;i<points.length;i++){
-  const [a,b,c]=points[i],z=c*cx+b*sx;
-  p[i][0]=W/2+S*(a*cy+z*sy);
-  p[i][1]=H*.495+S*(b*cx-c*sx);
-  p[i][2]=z*cy-a*sy
- }
- for(const f of faces)f.z=(p[f[0]][2]+p[f[2]][2])*.5;
- faces.sort((a,b)=>a.z-b.z);
- ctx.lineJoin='round';ctx.lineWidth=mini?1.1:Math.max(.75,S/285);
- ctx.strokeStyle='hsla('+h+',92%,19%,.6)';
- for(const f of faces){
-  const a=p[f[0]],b=p[f[1]],c=p[f[2]],d=p[f[3]];
-  const [u,v,w]=f.normal,z=w*cx+v*sx;
-  const A=u*cy+z*sy,B=v*cx-w*sx,C=z*cy-u*sy;
-  const light=Math.max(0,(-.35*A-.6*B+.715*C)*Math.sign(C));
-  const spec=Math.max(0,(-.28*A-.48*B+.83*C)*Math.sign(C));
-  ctx.fillStyle=palette[Math.min(255,Math.max(0,Math.round(43+116*light+80*spec**16+21*f.z+22*(1-Math.abs(C))**3)))];
-  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();ctx.fill();ctx.stroke()
- }
-}
+'use strict';
+// Self-contained product walkthroughs. All records are fictional and live in memory.
 const $=q=>document.querySelector(q);
-const parameters=[
- ['管径',.32,1.44,.01,1.12,'一条线怎样打成结？','先让一条闭合曲线在平面上交叉三次，再用 z 坐标让交叉处上下错开。沿着曲线扫过一个圆，就得到了这根管子。试试把管径调到最小。','x = sin(u) + 2 * sin(2*u)\ny = cos(u) - 2 * cos(2*u)\nz = -sin(3*u)'],
- ['半带宽',.08,.4,.01,.34,'沿着纸带走，哪一面是背面？','把纸带的一端扭转半圈，再和另一端接起来。顺着带面走一圈，你会回到起点的另一侧。试着收窄纸带，追踪它唯一的边界。','r = 0.63 + w * cos(u/2)\nx = r * cos(u), y = r * sin(u)\nz = w * sin(u/2)'],
- ['波数',2,10,1,6,'球面上能长出几片花瓣？','让球的半径随经度和纬度起伏。波数决定沿赤道一圈出现多少个波峰。暂停旋转，拖到靠近极点的视角，数一数轮廓上的花瓣。','wave = cos(n*u + 3*v) * sin(v)**3\nr = 0.745 + 0.235 * wave\n          + 0.06 * cos(8*v)']
+const panel=$('.console');
+const icons={
+ clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2',
+ next:'M9 5l7 7-7 7',reset:'M4 5v6h6M4 11a8 8 0 1 1 2 7',
+ down:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+ page:'M6 3h9l4 4v14H6zM9 11h7m-7 4h5',
+ branch:'M5 4h4v4H5zM15 16h4v4h-4zM5 16h4v4H5zM7 8v8m0-5h10v5'
+};
+const svg=id=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[id]+'"/></svg>';
+const cases={
+ watch:['采购公告变更监测','给软件投标团队。把多渠道转载合并到同一标包，及时发现延期、更正和撤销。','按行业交付采购日报','先约定授权来源、关注词和截止提醒规则，再用往期公告验收。来源读取失败单独告警，保留上一次成功记录。','Python · HTTPX · SQLite','原项目 79 项测试通过。单机模拟 10,000 条记录，修改 10 个截止日，5 轮中位耗时 0.384 秒，不含联网和建库。真实站点覆盖率待验证。'],
+ check:['晴屿 · 截图对账','给需要整理多张持仓截图的人。核对原图与识别结果，修正差额后再写入账本。','本地识别与人工复核','原项目在本机用 RapidOCR 识别截图，支持多图去重、日期核对与批次撤销。这里从预填的识别结果开始，不读取真实图片。','FastAPI · RapidOCR · React · TypeScript','原项目 54 项测试通过。浏览器验收用虚构图片覆盖总额不符、修改、确认、重载与回滚。这里只演示账目核对。'],
+ trace:['知溯 408 · 错题诊断','给备考学生和教研团队。把错因指回作答原句，用一道追问决定先复习什么。','为课程配置诊断流程','原型从知识图谱回溯先修关系，模型选择句子编号，程序取回原句。超时或证据无效时可回退到图谱规则。此处重放一个教学示例，不调用模型。','Python · Flask · NetworkX · Ollama','12 道自编题 × 3 种方法，36 次都能按编号取回原句。错因前三候选命中分别为直接回答 7/12、向量检索 7/12、图谱候选 6/12。引用可追溯不代表判断正确。']
+};
+function bar(id,title,controls){
+ return '<div class="bar"><div class="label">'+svg(id)+title+'</div><div class="steps">'+controls+'</div></div>'
+}
+function button(id,label,css='btn white',icon=''){
+ return '<button id="'+id+'" class="'+css+'">'+(icon?svg(icon):'')+label+'</button>'
+}
+function base(text,controls){
+ return '<div class="base"><p role="status">'+text+'</p><div class="tools">'+controls+'</div></div>'
+}
+// 01 — Rebuild from an ordered stream, keeping publication provenance separate from revisions.
+const tender=[
+ ['A-102','01','园区能耗管理平台','06/12 17:00'],
+ ['B-217','02','档案数字化服务','06/14 12:00'],
+ ['C-085','01','智慧仓储调度系统','06/18 16:00']
 ];
-let x,y,model,drag,current,last=0,phase=0,visible=true;
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let playing=!motion.matches;
-const slider=$('#value');
-const buttons=items.map(([cn,en],k)=>{
- const b=document.createElement('button');
- b.innerHTML='<canvas width="220" height="220"></canvas><strong>'+cn+'<span>'+en+'</span></strong><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>';
- $('.grid').append(b);
- draw(b.firstChild,mesh(k,80,20,parameters[k][4]),k===1?.78:.28,-.3,true);
- b.onclick=()=>{
-  select(k);
-  const bounds=$('#viewer').getBoundingClientRect();
-  if(bounds.top<0||bounds.bottom>innerHeight)$('#viewer').scrollIntoView({block:'start'});
-  if(b.matches(':focus-visible'))art.focus({preventScroll:true})
- };
- return b
-});
-function render(){draw(art,model,x+.16*sin(phase*.8),y+.46*sin(phase))}
-function rebuild(){
- const k=current;
- $('output').textContent=Number(slider.value).toFixed(k===2?0:2);
- model=mesh(k,[192,128,128][k],[26,24,44][k],Number(slider.value));
- render()
+const feed=[
+ [0,'09:00','采购平台','发布'],
+ [1,'09:10','公共资源平台','发布'],
+ [2,'09:20','采购平台','发布'],
+ [0,'10:15','行业资讯站','转载'],
+ [0,'11:30','采购平台','延期','06/16 17:00'],
+ [1,'13:40','公共资源平台','撤销'],
+ [2,'15:00','采购平台','延期','06/21 16:00']
+];
+function replay(count){
+ const byKey=new Map();
+ let copies=0,changes=0;
+ for(const [i,time,source,kind,date] of feed.slice(0,count)){
+  const [id,lot,title,first]=tender[i];
+  const key=['demo','2026',id,lot].join('/');
+  const row=byKey.get(key)||{id,lot,title,date:first,history:[],state:'新增'};
+  const next=kind==='撤销'?'':date||first;
+  const same=row.history.length>0&&row.date===next;
+  const info=same?'内容相同，只记录来源，不重复提醒。':kind==='撤销'?'停止投标准备，请复核撤销公告。':kind==='延期'?row.date+' → '+next:'截止时间 '+first;
+  if(same)copies++;
+  else if(row.history.length){changes++;row.state=kind;row.date=next}
+  row.history.push({source,time,kind,info});
+  byKey.set(key,row)
+ }
+ return {rows:[...byKey.values()],copies,changes}
 }
-function select(k){
- current=k;x=[.28,.85,.48][k];y=-.31;phase=0;
- buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
- $('#name').innerHTML='<b>FIG. 0'+(k+1)+'</b> / '+items[k][1];
- const [label,min,max,step,value,title,body,code]=parameters[k];
- $('#param').textContent=label;
- Object.assign(slider,{min,max,step,value});
- $('h3').textContent=title;$('.note p').textContent=body;
- $('pre').innerHTML='<span>// '+items[k][1]+'</span>\n'+code;
- rebuild()
+let count=5,selected=0;
+function watch(){
+ const {rows,copies,changes}=replay(count),active=rows[selected];
+ const finished=count===feed.length;
+ const kpis=[['收到公告',count],['独立标包',rows.length],['合并转载',copies],['关键变更',changes]];
+ const status={新增:'',延期:'warn',撤销:'bad'};
+ panel.innerHTML=bar('clock','投标工作台 · 06 月 08 日','<span>'+count+' / '+feed.length+'</span>'+button('start','从头看','btn ghost','reset')+button('next',finished?'重新播放':'下一条公告','btn light','next'))+
+ '<div class="metrics">'+kpis.map(([s,n])=>'<div class="metric"><strong>'+n+'</strong><span>'+s+'</span></div>').join('')+'</div>'+
+ '<div class="split"><section class="panel"><div class="section-title"><h2>跟进清单</h2><small>选择标包查看变更</small></div>'+
+ rows.map((r,i)=>'<button class="entry '+(i===selected?'selected':'')+'" aria-pressed="'+(i===selected)+'"><span><b>'+r.title+'</b><small>'+r.id+' · 包 '+r.lot+'　'+(r.date?'截止 '+r.date:'停止跟进')+'</small></span><span class="tag '+status[r.state]+'">'+r.state+'</span>'+svg('next')+'</button>').join('')+
+ '</section><section class="panel side"><div class="section-title"><h2>变更记录</h2><span class="meta">'+active.id+' / '+active.lot+'</span></div><h3>'+active.title+'</h3>'+
+ '<ul class="log">'+active.history.map(h=>'<li><b>'+h.time+'　'+h.kind+'</b>　<small>'+h.source+'</small><p>'+h.info+'</p></li>').join('')+'</ul></section></div>'+
+ base(finished?'回放完成。日报已区分延期和撤销，转载不占用新名额。':count===5?'同一标包收到 3 条公告，只需跟进 1 次。继续查看撤销情况。':'按时间逐条接收公告，观察跟进清单如何更新。',button('csv','导出日报','btn white','down'));
+ panel.querySelectorAll('.entry').forEach((b,i)=>b.onclick=()=>{selected=i;watch();panel.querySelectorAll('.entry')[i].focus({preventScroll:true})});
+ $('#start').onclick=()=>advance(1);
+ $('#next').onclick=()=>advance(finished?1:count+1);
+ $('#csv').onclick=()=>download(rows)
 }
-slider.oninput=rebuild;
-$('#reset').onclick=()=>select(current);
-select(0);
-new ResizeObserver(()=>{
- const r=Math.min(devicePixelRatio,2);
- art.width=Math.round(art.clientWidth*r);art.height=Math.round(art.clientHeight*r);render()
-}).observe(art);
-new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(art);
-function frame(t){
- if(visible&&playing&&!drag&&t-last>=33){phase+=Math.min(t-last,80)*.00065;last=t;render()}
- requestAnimationFrame(frame)
+function advance(n){
+ count=n;selected=feed[n-1][0];watch();$('#next').focus({preventScroll:true})
 }
-function icon(){
- toggle.title=playing?'暂停旋转':'自动旋转';
- toggle.setAttribute('aria-label',toggle.title);
- toggle.innerHTML='<svg style="stroke:none;fill:currentColor" viewBox="0 0 16 16"><path d="'+(playing?'M3 2h4v12H3zM9 2h4v12H9z':'M3 1v14l11-7z')+'"/></svg>'
+function download(rows){
+ const table=[['演示编号','标包','项目名称','状态','截止时间','来源记录数'],...rows.map(r=>[r.id,r.lot,r.title,r.state,r.date||'已撤销',r.history.length])];
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\uFEFF'+table.map(line=>line.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ a.download='采购日报-模拟.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-toggle.onclick=()=>{playing=!playing;icon()};
-motion.onchange=()=>{playing=!motion.matches;icon()};
-art.onpointerdown=e=>{if(e.isPrimary){art.setPointerCapture(e.pointerId);drag=e}};
-art.onpointermove=e=>{if(drag&&e.pointerId===drag.pointerId){x-=(e.clientY-drag.clientY)*.01;y+=(e.clientX-drag.clientX)*.01;drag=e;render()}};
-art.onlostpointercapture=()=>drag=null;
-art.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();x+=.12*((e.key==='ArrowUp')-(e.key==='ArrowDown'));y+=.12*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));render()}};
-icon();requestAnimationFrame(frame);
-function theme(dark){
- document.documentElement.classList.toggle('night',dark);
- $('#theme').setAttribute('aria-pressed',dark);
- $('#theme').innerHTML='<svg viewBox="0 0 24 24">'+(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>':'<path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>')+'</svg>'
+// 02 — Use integer cents. Review is explicit, and the simulated ledger is reversible.
+const holdings=[['组合 A',128040],['组合 B',86550],['组合 C',41000]];
+const total=holdings.reduce((sum,h)=>sum+h[1],0);
+const fmt=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function cents(s){
+ if(!/^\d{1,7}(\.\d{1,2})?$/.test(s))return null;
+ const [u,f='']=s.split('.');
+ return Number(u)*100+Number(f.padEnd(2,'0'))
 }
-theme(matchMedia('(prefers-color-scheme: dark)').matches);
-$('#theme').onclick=()=>theme(!document.documentElement.classList.contains('night'));
-$('#about').onclick=()=>$('dialog').showModal();
-$('#close').onclick=()=>$('dialog').close();
-</script></body></html>
+let draft=['1280.40','805.50','410.00'],ledger=null;
+function check(){
+ panel.innerHTML=bar('page','导入核对 · 示例账本',button('restart','重置样本','btn ghost','reset'))+
+ '<div class="split"><section class="panel"><div class="section-title"><h2>逐行核对</h2><small>金额单位为元</small></div><div class="line muted"><span>持仓</span><span>原图金额</span><span>识别结果</span></div>'+
+ holdings.map(([name,n],i)=>'<label class="line"><b>'+name+'</b><span class="money">'+fmt(n)+'</span><input aria-label="'+name+' 识别结果" maxlength="10" inputmode="decimal" '+(ledger?'disabled':'')+'></label>').join('')+
+ '<p class="notice">试着把组合 B 的 805.50 改为 865.50，核对后确认。可撤销整批记录。</p></section>'+
+ '<section class="panel side"><div class="section-title"><h2>批次摘要</h2><span class="tag" id="state"></span></div>'+
+ '<div class="sum"><span>原图合计</span><div class="big">'+fmt(total)+'</div></div><div class="sum"><span>识别合计</span><div class="big" id="sum"></div></div><div id="diff" role="status"></div></section></div>'+
+ base(ledger?'已写入 3 行模拟记录。刷新页面后清空。':'当前批次尚未写入。',ledger?button('undo','撤销本批'):button('fix','按原图校正')+button('confirm','确认写入','btn'));
+ const inputs=[...panel.querySelectorAll('input')];
+ function review(){
+  const values=draft.map(cents),valid=values.every(n=>n!==null);
+  const sum=values.reduce((a,b)=>a+b,0),matches=values.every((n,i)=>n===holdings[i][1]);
+  inputs.forEach((el,i)=>el.classList.toggle('mismatch',values[i]!==holdings[i][1]));
+  $('#sum').textContent=valid?fmt(sum):'—';
+  $('#diff').className='notice'+(matches?'':' warn');
+  $('#diff').textContent=!valid?'请输入非负金额，最多两位小数。':sum!==total?'合计相差 '+fmt(Math.abs(sum-total))+' 元，请核对高亮行。':!matches?'总额一致，但部分明细有误。':'明细与合计均一致。';
+  $('#state').textContent=ledger?'已写入':matches?'待确认':'待核对';
+  if(!ledger)$('#confirm').disabled=!matches;
+  return matches
+ }
+ inputs.forEach((el,i)=>{el.value=draft[i];el.oninput=()=>{draft[i]=el.value;review()}});
+ review();
+ $('#restart').onclick=()=>{ledger=null;draft=['1280.40','805.50','410.00'];check()};
+ if(ledger)$('#undo').onclick=()=>{ledger=null;check()};
+ else{
+  $('#fix').onclick=()=>{draft=holdings.map(h=>(h[1]/100).toFixed(2));check()};
+  $('#confirm').onclick=()=>{if(review()){ledger=draft.map(cents);check()}}
+ }
+}
+// 03 — Fixed example of a follow-up and prerequisite-aware scheduling, no inference service.
+const quote={S1:'先查页表，得到物理地址。',S2:'查到地址就完成了，所以只访存一次。'};
+const jobs=[
+ ['主存寻址',4,[]],['读取目标数据',4,[0]],['页表项访问',5,[0]],['辨别 TLB 命中',4,[2]],['综合练习',5,[1,3]]
+];
+function plan(order,minutes){
+ const done=new Set();
+ for(const index of order){
+  const [,cost,needs]=jobs[index];
+  if(cost<=minutes&&needs.every(n=>done.has(n))){done.add(index);minutes-=cost}
+ }
+ return [...done]
+}
+let response=-1,budget=10;
+function trace(){
+ const right=response===0;
+ const list=plan(right?[0,2,3,1,4]:[0,1,2,3,4],budget);
+ const duration=list.reduce((t,i)=>t+jobs[i][1],0);
+ const notes=['你知道还要读数据。接下来先排查页表访问次数。','地址只说明数据在哪里。先复习如何用地址取数。','证据不足，保留两种可能，暂不判定错因。'];
+ panel.innerHTML=bar('branch','错题复盘 · 操作系统',button('again','重新作答','btn ghost','reset'))+
+ '<div class="split"><section class="panel"><h2>一次读操作需要几次访存？</h2><p>单级页表驻留主存，TLB 未命中，无缺页，不考虑数据缓存。</p><blockquote><small>作答原文 · 定位至 S2</small><br>'+quote.S1+'<mark>'+quote.S2+'</mark></blockquote>'+
+ '<h3>如果这次 TLB 命中，还需要访问主存吗？</h3>'+
+ ['还要读一次目标数据','不需要，已经找到了地址','暂时不能确定'].map((s,i)=>'<button class="option" aria-pressed="'+(response===i)+'">'+s+'</button>').join('')+'</section>'+
+ '<section class="panel side"><div class="section-title"><h2>复习计划</h2><select aria-label="时间预算">'+[10,15,25].map(n=>'<option '+(budget===n?'selected':'')+' value="'+n+'">'+n+' 分钟</option>').join('')+'</select></div><p role="status">'+(notes[response]||'请选择左侧或上方的答案，观察复习顺序变化。')+'</p>'+
+ '<ol class="jobs">'+list.map(i=>'<li><small>'+jobs[i][1]+' 分钟</small>'+jobs[i][0]+'</li>').join('')+'</ol><div class="notice">已安排 '+duration+' / '+budget+' 分钟，先修项优先。</div></section></div>'+
+ base('演示按固定规则调整计划，不保存学生作答。','<span class="tag">教学样例</span>');
+ panel.querySelectorAll('.option').forEach((b,i)=>b.onclick=()=>{response=i;trace();panel.querySelectorAll('.option')[i].focus({preventScroll:true})});
+ $('select').onchange=e=>{budget=Number(e.target.value);trace();$('select').focus({preventScroll:true})};
+ $('#again').onclick=()=>{response=-1;budget=10;trace()}
+}
+function route(){
+ const key=location.hash.slice(1),id=Object.hasOwn(cases,key)?key:'watch';
+ const [title,desc,subtitle,body,stack,evidence]=cases[id];
+ document.title=title+' · rx-yinglian';
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('h1').textContent=title;$('.lead p').textContent=desc;
+ $('.case').innerHTML='<div><h2>'+subtitle+'</h2><p>'+body+'</p><code>'+stack+'</code></div><div><h2>本地验证记录</h2><p>'+evidence+'</p><a href="https://github.com/rx-yinglian/rx-yinglian.github.io#'+id+'">查看验证范围 ↗</a></div>';
+ const render={watch,check,trace};render[id]();
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

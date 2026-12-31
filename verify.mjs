@@ -1,0 +1,32 @@
+// Run with Node.js 20+ using "node verify.mjs". The script tests the logic in the adjacent page.
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import assert from 'node:assert/strict';
+
+const page=readFileSync(new URL('index.html',import.meta.url),'utf8');
+const js=page.split('<script>')[1].split('</script>')[0].split('window.addEventListener')[0];
+const api=runInNewContext(js+'\n;({replay,plan,cents})',{document:{querySelector:()=>null}});
+const first=api.replay(3);
+assert.equal(first.rows.length,3);
+assert.equal(first.changes,0);
+const copy=api.replay(4);
+assert.equal(copy.rows.length,3);
+assert.equal(copy.copies,1);
+assert.equal(copy.changes,0);
+const revision=api.replay(5);
+assert.equal(revision.rows[0].date,'06/16 17:00');
+assert.equal(revision.rows[0].history.length,3);
+assert.equal(revision.changes,1);
+const end=api.replay(7);
+assert.equal(end.rows[1].state,'撤销');
+assert.equal(end.rows[1].date,'');
+assert.equal(end.changes,3);
+assert.equal(end.rows.length,3);
+assert.equal(api.cents('865.50')-api.cents('805.50'),6000);
+assert.equal(api.cents('0.1'),10);
+for(const invalid of ['', '-3','1.999','1e5','1.2.3'])assert.equal(api.cents(invalid),null);
+assert.deepEqual([...api.plan([0,1,2,3,4],10)],[0,1]);
+assert.deepEqual([...api.plan([0,2,3,1,4],10)],[0,2]);
+assert.deepEqual([...api.plan([0,1,2,3,4],25)],[0,1,2,3,4]);
+assert.deepEqual([...api.plan([4,1,3],25)],[]);
+console.log('Passed: notice replay, amount parsing and prerequisite scheduling.');
